@@ -1,0 +1,384 @@
+{
+  "config": {
+    "dir": "data/real/radiogenomics",
+    "out": "analysis\\outputs\\rg_full",
+    "no_imaging": false,
+    "exclude_inconsistent": false,
+    "time_source": "primary",
+    "folds": 5,
+    "repeats": 10,
+    "bootstrap": 1000,
+    "importance_repeats": 3,
+    "horizons_months": [
+      24,
+      36
+    ],
+    "seed": 42,
+    "permutations": 200,
+    "perm_repeats": null,
+    "n_patients": 116,
+    "n_events": 41,
+    "signatures": [
+      "sig_hypoxia",
+      "sig_proliferation",
+      "sig_rsi_placeholder"
+    ]
+  },
+  "cv_fold_c_mean": {
+    "clinical": 0.6536038316497981,
+    "omics": 0.42515283330916614,
+    "clinical+omics": 0.6037106014537389,
+    "imaging": 0.5341448005770416,
+    "clinical+imaging": 0.6229183207424298,
+    "clinical+imaging+omics": 0.5822996194156901
+  },
+  "bootstrap": {
+    "models": {
+      "clinical": {
+        "c": 0.6532632230126817,
+        "c_ci": [
+          0.561925268457823,
+          0.7478036443209674
+        ],
+        "auc": [
+          0.7183293754872547,
+          0.6689350542732273
+        ],
+        "auc_ci": [
+          [
+            0.5849383656606121,
+            0.8334776561580584
+          ],
+          [
+            0.5384436243888893,
+            0.7920459873184061
+          ]
+        ]
+      },
+      "omics": {
+        "c": 0.39065883080729974,
+        "c_ci": [
+          0.2975694830958083,
+          0.48528735328328215
+        ],
+        "auc": [
+          0.36035429548834697,
+          0.3704367513101034
+        ],
+        "auc_ci": [
+          [
+            0.2344884007825722,
+            0.49950781326547783
+          ],
+          [
+            0.2506428876939454,
+            0.5024679024111213
+          ]
+        ]
+      },
+      "clinical+omics": {
+        "c": 0.602227033714816,
+        "c_ci": [
+          0.5059288265108741,
+          0.7041340822866813
+        ],
+        "auc": [
+          0.6508229083926066,
+          0.6123808192545592
+        ],
+        "auc_ci": [
+          [
+            0.5044762818129186,
+            0.789187737419126
+          ],
+          [
+            0.47491717152396645,
+            0.7407145360826367
+          ]
+        ]
+      },
+      "imaging": {
+        "c": 0.5425301577482214,
+        "c_ci": [
+          0.44703454470875637,
+          0.6410212567772375
+        ],
+        "auc": [
+          0.5674704663945224,
+          0.5374772734507954
+        ],
+        "auc_ci": [
+          [
+            0.4406903721517365,
+            0.6916916838290325
+          ],
+          [
+            0.4051807552750684,
+            0.6667801629151267
+          ]
+        ]
+      },
+      "clinical+imaging": {
+        "c": 0.6381070213424065,
+        "c_ci": [
+          0.5422432092968363,
+          0.7377051024942742
+        ],
+        "auc": [
+          0.6979812056882997,
+          0.6451996659266362
+        ],
+        "auc_ci": [
+          [
+            0.5608323789633344,
+            0.8192273314412752
+          ],
+          [
+            0.5063470723261091,
+            0.7653934577516537
+          ]
+        ]
+      },
+      "clinical+imaging+omics": {
+        "c": 0.5790287658521497,
+        "c_ci": [
+          0.4787349885107281,
+          0.6803251547256152
+        ],
+        "auc": [
+          0.6224169941737441,
+          0.5857674423057603
+        ],
+        "auc_ci": [
+          [
+            0.47478903719248533,
+            0.7648005010769166
+          ],
+          [
+            0.4468113664806017,
+            0.7140081863383385
+          ]
+        ]
+      }
+    },
+    "pairs": {
+      "clinical+imaging - clinical": {
+        "delta": -0.015156201670275204,
+        "ci": [
+          -0.04893790800290137,
+          0.015960387688479613
+        ],
+        "excludes_zero": false
+      },
+      "clinical+omics - clinical": {
+        "delta": -0.051036189297865686,
+        "ci": [
+          -0.08838479456268632,
+          -0.016386213919340153
+        ],
+        "excludes_zero": true
+      },
+      "omics - clinical": {
+        "delta": -0.26260439220538195,
+        "ci": [
+          -0.382026789288904,
+          -0.1395906395781503
+        ],
+        "excludes_zero": true
+      },
+      "clinical+imaging+omics - clinical+imaging": {
+        "delta": -0.059078255490256804,
+        "ci": [
+          -0.10189520821116164,
+          -0.02539133720065263
+        ],
+        "excludes_zero": true
+      },
+      "clinical+imaging+omics - clinical+omics": {
+        "delta": -0.023198267862666322,
+        "ci": [
+          -0.05310503442050285,
+          0.004832650391745983
+        ],
+        "excludes_zero": false
+      },
+      "clinical+imaging+omics - clinical": {
+        "delta": -0.07423445716053201,
+        "ci": [
+          -0.12260257077509402,
+          -0.031872487099081415
+        ],
+        "excludes_zero": true
+      }
+    },
+    "n_boot": 1000
+  },
+  "permutation": {
+    "clinical": {
+      "observed": 0.6532632230126817,
+      "null_mean": 0.49143829260748534,
+      "null_sd": 0.06998430208807478,
+      "null_lo": 0.36002938447262606,
+      "null_hi": 0.6283637488400867,
+      "p_above": 0.004975124378109453,
+      "p_below": 1.0
+    },
+    "omics": {
+      "observed": 0.39065883080729974,
+      "null_mean": 0.4838339004021033,
+      "null_sd": 0.07393260737740018,
+      "null_lo": 0.3219610269099907,
+      "null_hi": 0.6190148468914322,
+      "p_above": 0.8905472636815921,
+      "p_below": 0.11442786069651742
+    },
+    "clinical+omics": {
+      "observed": 0.602227033714816,
+      "null_mean": 0.4910284565419116,
+      "null_sd": 0.06933400629631048,
+      "null_lo": 0.3611970306217136,
+      "null_hi": 0.6158598824621095,
+      "p_above": 0.05472636815920398,
+      "p_below": 0.9502487562189055
+    },
+    "imaging": {
+      "observed": 0.5425301577482214,
+      "null_mean": 0.48758892669347353,
+      "null_sd": 0.07295026352469482,
+      "null_lo": 0.32715743891122795,
+      "null_hi": 0.6099984534488092,
+      "p_above": 0.25870646766169153,
+      "p_below": 0.746268656716418
+    },
+    "clinical+imaging": {
+      "observed": 0.6381070213424065,
+      "null_mean": 0.4896381070213424,
+      "null_sd": 0.06862451774705511,
+      "null_lo": 0.3667878131766162,
+      "null_hi": 0.6230204144757192,
+      "p_above": 0.004975124378109453,
+      "p_below": 1.0
+    },
+    "clinical+imaging+omics": {
+      "observed": 0.5790287658521497,
+      "null_mean": 0.48907670893906585,
+      "null_sd": 0.06677151314870898,
+      "null_lo": 0.3556294463346737,
+      "null_hi": 0.6140349520569132,
+      "p_above": 0.09950248756218906,
+      "p_below": 0.9104477611940298
+    }
+  },
+  "importance": [
+    {
+      "variable": "path_n",
+      "mean_c_drop": 0.05839540431985682,
+      "sd_over_folds": 0.034996314881654444
+    },
+    {
+      "variable": "path_t",
+      "mean_c_drop": 0.03390705171634302,
+      "sd_over_folds": 0.03909763643292419
+    },
+    {
+      "variable": "age",
+      "mean_c_drop": 0.011207922361659132,
+      "sd_over_folds": 0.035578766738793365
+    },
+    {
+      "variable": "oncotwin_sphericity",
+      "mean_c_drop": 0.0038136026421956726,
+      "sd_over_folds": 0.014726647525283465
+    },
+    {
+      "variable": "oncotwin_surface_area_mm2",
+      "mean_c_drop": 0.0,
+      "sd_over_folds": 0.0
+    },
+    {
+      "variable": "oncotwin_intensity_skew",
+      "mean_c_drop": 0.0,
+      "sd_over_folds": 0.0
+    },
+    {
+      "variable": "sex",
+      "mean_c_drop": -5.313136054477414e-05,
+      "sd_over_folds": 0.013888242340516117
+    },
+    {
+      "variable": "oncotwin_volume_cm3",
+      "mean_c_drop": -0.0004016164772828585,
+      "sd_over_folds": 0.002979087767173301
+    },
+    {
+      "variable": "alk",
+      "mean_c_drop": -0.0006580310800294656,
+      "sd_over_folds": 0.0035558922609294384
+    },
+    {
+      "variable": "histology",
+      "mean_c_drop": -0.000781337384743636,
+      "sd_over_folds": 0.012814100108644621
+    },
+    {
+      "variable": "grade",
+      "mean_c_drop": -0.0008480622661459496,
+      "sd_over_folds": 0.0286034287336807
+    },
+    {
+      "variable": "oncotwin_intensity_std",
+      "mean_c_drop": -0.0012324503229981419,
+      "sd_over_folds": 0.011752417398182563
+    },
+    {
+      "variable": "oncotwin_max_diameter_mm",
+      "mean_c_drop": -0.002268456768361912,
+      "sd_over_folds": 0.008848949082479607
+    },
+    {
+      "variable": "sig_proliferation",
+      "mean_c_drop": -0.0036760584862675543,
+      "sd_over_folds": 0.010078022317671218
+    },
+    {
+      "variable": "smoking",
+      "mean_c_drop": -0.003850964823700897,
+      "sd_over_folds": 0.018135984912956277
+    },
+    {
+      "variable": "sig_hypoxia",
+      "mean_c_drop": -0.004373551284057941,
+      "sd_over_folds": 0.008962006628876647
+    },
+    {
+      "variable": "oncotwin_heterogeneity",
+      "mean_c_drop": -0.004653152130552092,
+      "sd_over_folds": 0.011636877106880389
+    },
+    {
+      "variable": "egfr",
+      "mean_c_drop": -0.004919068787845141,
+      "sd_over_folds": 0.024288257707363307
+    },
+    {
+      "variable": "sig_rsi_placeholder",
+      "mean_c_drop": -0.005309391138038262,
+      "sd_over_folds": 0.010641883637504783
+    },
+    {
+      "variable": "oncotwin_intensity_mean",
+      "mean_c_drop": -0.007491556904618308,
+      "sd_over_folds": 0.014707262829511441
+    },
+    {
+      "variable": "kras",
+      "mean_c_drop": -0.008687545115871744,
+      "sd_over_folds": 0.012427353811975635
+    }
+  ],
+  "importance_model": "clinical+imaging+omics",
+  "horizons_months": [
+    24,
+    36
+  ]
+}

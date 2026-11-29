@@ -1,0 +1,38 @@
+feature,coef_standardised
+age,0.08564025377407047
+sex_female,-0.041848525149829056
+smoking_current,0.04148312890466681
+smoking_former,-0.03675948623692767
+smoking_nonsmoker,0.0021730106622206567
+histology_adenocarcinoma,-0.033208359347394883
+histology_nsclc nos (not otherwise specified),0.014483663936894748
+path_t_t1a,-0.036898964347231625
+path_t_t1b,-0.004703353963642968
+path_t_t2a,0.012684546362221119
+path_t_t2b,0.12284323432354201
+path_t_t3,-0.033184372274714234
+path_t_t4,0.013018283720053394
+path_t_tis,-0.06202463553933235
+path_n_n0,-0.08952337471330167
+path_n_n1,0.007017236188943957
+path_n_n2,0.10530449681414011
+grade_g1 well differentiated,0.006677160130585868
+grade_g2 moderately differentiated,-0.03683209929225518
+grade_g3 poorly differentiated,0.05851692326924839
+"grade_other, type i: well to moderately differentiated",-0.008021844394207086
+"grade_other, type ii: moderately to poorly differentiated",-0.01911180855975081
+oncotwin_volume_cm3,-0.016308704422067402
+oncotwin_sphericity,-0.05393053402771899
+oncotwin_max_diameter_mm,0.014674658634247089
+oncotwin_intensity_mean,0.015698177719446545
+oncotwin_intensity_std,0.02968419546248827
+oncotwin_heterogeneity,-0.03532766382387792
+egfr_mutant,-0.031919015995155064
+egfr_unknown,0.01252401815288443
+egfr_wildtype,0.013730107538473707
+kras_mutant,-0.008594458900752961
+kras_wildtype,-0.0051951070128497525
+alk_translocated,-0.02565277462012299
+sig_hypoxia,0.01285424758710993
+sig_proliferation,0.029928104589143033
+sig_rsi_placeholder,0.010991166604214724

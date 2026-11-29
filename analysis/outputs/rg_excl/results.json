@@ -1,0 +1,188 @@
+{
+  "config": {
+    "dir": "data/real/radiogenomics",
+    "out": "analysis\\outputs\\rg_excl",
+    "no_imaging": true,
+    "exclude_inconsistent": true,
+    "time_source": "primary",
+    "folds": 5,
+    "repeats": 10,
+    "bootstrap": 1000,
+    "importance_repeats": 3,
+    "horizons_months": [
+      24,
+      36
+    ],
+    "seed": 42,
+    "n_patients": 115,
+    "n_events": 30,
+    "signatures": [
+      "sig_hypoxia",
+      "sig_proliferation",
+      "sig_rsi_placeholder"
+    ]
+  },
+  "cv_fold_c_mean": {
+    "clinical": 0.628626846899528,
+    "omics": 0.46565224515324255,
+    "clinical+omics": 0.5786994275399493
+  },
+  "bootstrap": {
+    "models": {
+      "clinical": {
+        "c": 0.6356307940346635,
+        "c_ci": [
+          0.5293437814090921,
+          0.7379531043429417
+        ],
+        "auc": [
+          0.6730916122905823,
+          0.6914012867186766
+        ],
+        "auc_ci": [
+          [
+            0.5409137277112686,
+            0.8020585701087668
+          ],
+          [
+            0.5630095809618029,
+            0.8132853994713168
+          ]
+        ]
+      },
+      "omics": {
+        "c": 0.44054816606207176,
+        "c_ci": [
+          0.33652898753334387,
+          0.5502406728788691
+        ],
+        "auc": [
+          0.4091529328648221,
+          0.4207514797734099
+        ],
+        "auc_ci": [
+          [
+            0.27894763203859646,
+            0.5574742419666319
+          ],
+          [
+            0.3052012147485233,
+            0.5526649207436423
+          ]
+        ]
+      },
+      "clinical+omics": {
+        "c": 0.5816203143893591,
+        "c_ci": [
+          0.4820878908834296,
+          0.6890311246278165
+        ],
+        "auc": [
+          0.5986919422716734,
+          0.6255047273683418
+        ],
+        "auc_ci": [
+          [
+            0.462538802684195,
+            0.7392742741988507
+          ],
+          [
+            0.5033978736537099,
+            0.7468171189732637
+          ]
+        ]
+      }
+    },
+    "pairs": {
+      "clinical+omics - clinical": {
+        "delta": -0.054010479645304366,
+        "ci": [
+          -0.10043529056627284,
+          -0.010667286706715719
+        ],
+        "excludes_zero": true
+      },
+      "omics - clinical": {
+        "delta": -0.19508262797259174,
+        "ci": [
+          -0.32368718816780706,
+          -0.06933980697274755
+        ],
+        "excludes_zero": true
+      }
+    },
+    "n_boot": 1000
+  },
+  "importance": [
+    {
+      "variable": "path_t",
+      "mean_c_drop": 0.043537481670548606,
+      "sd_over_folds": 0.05036199604604392
+    },
+    {
+      "variable": "path_n",
+      "mean_c_drop": 0.02887344599386884,
+      "sd_over_folds": 0.02890994089350773
+    },
+    {
+      "variable": "sex",
+      "mean_c_drop": 0.026707590958630935,
+      "sd_over_folds": 0.019948487053436097
+    },
+    {
+      "variable": "grade",
+      "mean_c_drop": 0.02322188674771087,
+      "sd_over_folds": 0.03891963813913182
+    },
+    {
+      "variable": "egfr",
+      "mean_c_drop": 0.01297893625922557,
+      "sd_over_folds": 0.03937001818248463
+    },
+    {
+      "variable": "age",
+      "mean_c_drop": 0.0029334406572140955,
+      "sd_over_folds": 0.021186067531372473
+    },
+    {
+      "variable": "sig_hypoxia",
+      "mean_c_drop": 0.0005313445696117709,
+      "sd_over_folds": 0.01606283127514774
+    },
+    {
+      "variable": "sig_proliferation",
+      "mean_c_drop": -0.0014513951783252834,
+      "sd_over_folds": 0.01704561173265703
+    },
+    {
+      "variable": "alk",
+      "mean_c_drop": -0.010133355109351894,
+      "sd_over_folds": 0.015593768199030304
+    },
+    {
+      "variable": "smoking",
+      "mean_c_drop": -0.013925442352657406,
+      "sd_over_folds": 0.02542345285711465
+    },
+    {
+      "variable": "sig_rsi_placeholder",
+      "mean_c_drop": -0.015923515126946598,
+      "sd_over_folds": 0.03122397044914366
+    },
+    {
+      "variable": "histology",
+      "mean_c_drop": -0.01607137623583695,
+      "sd_over_folds": 0.014628750728747447
+    },
+    {
+      "variable": "kras",
+      "mean_c_drop": -0.028365822193133623,
+      "sd_over_folds": 0.04263821470228582
+    }
+  ],
+  "importance_model": "clinical+omics",
+  "horizons_months": [
+    24,
+    36
+  ]
+}

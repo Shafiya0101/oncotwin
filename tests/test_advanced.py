@@ -35,13 +35,15 @@ def test_linear_quadratic_radiotherapy_is_superlinear():
 
 
 def test_process_noise_widens_bands():
+    # Process noise makes the forecast random, so compare the band width averaged over the
+    # whole horizon (not the final point) and require a clear margin.
     eng = OncoTwinEngine()
     twin = eng.create_twin("PT-N", make_features())
     tight = OncoTwinEngine(process_noise=0.0).forecast(twin, None, horizon_days=300)
-    wide = OncoTwinEngine(process_noise=0.01).forecast(twin, None, horizon_days=300)
-    tight_w = (tight.upper - tight.lower)[-1]
-    wide_w = (wide.upper - wide.lower)[-1]
-    assert wide_w > tight_w
+    wide = OncoTwinEngine(process_noise=0.05).forecast(twin, None, horizon_days=300)
+    tight_w = float((tight.upper - tight.lower).mean())
+    wide_w = float((wide.upper - wide.lower).mean())
+    assert wide_w > 1.2 * tight_w
 
 
 def test_calibration_improves_coverage():

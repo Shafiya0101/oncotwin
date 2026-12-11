@@ -189,6 +189,73 @@ class Preprocessor:
         xi = self._impute(np.asarray(X, float))[:, self.keep_]
         return np.clip((xi - self.mean_) / self.std_, -self.clip, self.clip)
 
+class PCABlock:
+    """Impute, standardise, project on the top-k principal components, standardise the scores.
+
+    Fitted on training data only. Uses the n x n Gram matrix, so it stays fast when there are
+    thousands of features and a few hundred patients."""
+
+    def __init__(self, k: int = 10, clip: float = 5.0):
+        self.k = k
+        self.clip = clip
+
+    def fit(self, X):
+        X = np.asarray(X, float)
+        med = np.nanmedian(X, axis=0)
+        self.median_ = np.where(np.isnan(med), 0.0, med)
+        xi = self._impute(X)
+        self.mean_ = xi.mean(axis=0)
+        sd = xi.std(axis=0)
+        self.std_ = np.where(sd > 1e-12, sd, 1.0)
+        z = (xi - self.mean_) / self.std_
+        w, u = np.linalg.eigh(z @ z.T)
+        k = int(min(self.k, len(z) - 1, int((w > 1e-9).sum())))
+        order = np.argsort(w)[::-1][:k]
+        w, u = w[order], u[:, order]
+        self.components_ = (z.T @ u) / np.sqrt(np.maximum(w, 1e-12))      # (p, k)
+        self.explained_ratio_ = w / max(float((z ** 2).sum()), 1e-12)
+        scores = z @ self.components_
+        s_sd = scores.std(axis=0)
+        self.score_sd_ = np.where(s_sd > 1e-12, s_sd, 1.0)
+        return self
+
+    def _impute(self, X):
+        X = np.array(X, float, copy=True)
+        bad = np.isnan(X)
+        if bad.any():
+            X[bad] = np.take(self.median_, np.where(bad)[1])
+        return X
+
+    def transform(self, X):
+        z = (self._impute(np.asarray(X, float)) - self.mean_) / self.std_
+        return np.clip((z @ self.components_) / self.score_sd_, -self.clip, self.clip)
+
+
+class BlockPreprocessor:
+    """Different preprocessing for different column blocks, fitted on training data only.
+
+    blocks: list of dicts {'cols': [column indices], 'kind': 'std' | 'pca', 'k': int}
+      'std' -> Preprocessor (impute, drop constant, correlation filter, scale)
+      'pca' -> PCABlock (scale, top-k principal components)
+    """
+
+    def __init__(self, blocks):
+        self.blocks = blocks
+
+    def fit(self, X):
+        X = np.asarray(X, float)
+        self.parts_ = []
+        for b in self.blocks:
+            part = PCABlock(b.get("k", 10)) if b["kind"] == "pca" else Preprocessor()
+            part.fit(X[:, b["cols"]])
+            self.parts_.append((b["cols"], part))
+        return self
+
+    def transform(self, X):
+        X = np.asarray(X, float)
+        return np.hstack([p.transform(X[:, cols]) for cols, p in self.parts_])
+
+
 # --------------------------------------------------------------------------
 # Model fitting and cross-validation
 # --------------------------------------------------------------------------
@@ -209,8 +276,12 @@ class FittedModel:
         return self.cox.predict_survival(self.prep.transform(X), t)
 
 
-def fit_model(X, time, event, alphas=DEFAULT_ALPHAS, seed=0, inner_folds=3):
-    """Fit preprocessing + ridge Cox; choose alpha by inner-CV C-index."""
+def fit_model(X, time, event, alphas=DEFAULT_ALPHAS, seed=0, inner_folds=3, prep_factory=None):
+    """Fit preprocessing + ridge Cox; choose alpha by inner-CV C-index.
+
+    prep_factory: callable returning a fresh preprocessing object with fit/transform
+    (default Preprocessor). It is always fitted on training data only."""
+    make = prep_factory or Preprocessor
     X = np.asarray(X, float)
     time = np.asarray(time, float)
     event = np.asarray(event, bool)
@@ -220,20 +291,34 @@ def fit_model(X, time, event, alphas=DEFAULT_ALPHAS, seed=0, inner_folds=3):
         scores = np.zeros(len(alphas))
         skf = StratifiedKFold(inner_folds, shuffle=True, random_state=seed)
         for tr, va in skf.split(X, event):
-            prep = Preprocessor().fit(X[tr])
+            prep = make().fit(X[tr])
             xtr, xva = prep.transform(X[tr]), prep.transform(X[va])
             for k, a in enumerate(alphas):
                 m = CoxRidge(a).fit(xtr, time[tr], event[tr])
                 c = concordance_index(time[va], event[va], m.predict(xva))
                 scores[k] += 0.5 if np.isnan(c) else c
         alpha = alphas[int(np.argmax(scores))]
-    prep = Preprocessor().fit(X)
+    prep = make().fit(X)
     cox = CoxRidge(alpha).fit(prep.transform(X), time, event)
     return FittedModel(prep, cox, alpha)
 
 
+def make_splits(event, n_splits=5, n_repeats=10, seed=0):
+    """Frozen CV splits: array (n_repeats, n) giving each patient's test-fold number in each
+    repeat. Stratified on the event indicator; depends only on the outcome vector and seed."""
+    event = np.asarray(event, bool)
+    out = []
+    for r in range(n_repeats):
+        fold = np.empty(len(event), int)
+        skf = StratifiedKFold(n_splits, shuffle=True, random_state=seed + r)
+        for f, (_, te) in enumerate(skf.split(np.zeros(len(event)), event)):
+            fold[te] = f
+        out.append(fold)
+    return np.array(out)
+
+
 def cross_validate(X, time, event, alphas=DEFAULT_ALPHAS, n_splits=5,
-                   n_repeats=10, seed=0, horizons=()):
+                   n_repeats=10, seed=0, horizons=(), prep_factory=None, splits=None):
     """Repeated stratified K-fold with out-of-fold (OOF) predictions.
 
     Returns a dict:
@@ -247,13 +332,18 @@ def cross_validate(X, time, event, alphas=DEFAULT_ALPHAS, n_splits=5,
     time = np.asarray(time, float)
     event = np.asarray(event, bool)
     n = len(time)
+    fold_c, chosen = [], []
+    if splits is None:
+        splits = make_splits(event, n_splits, n_repeats, seed)
+    splits = np.asarray(splits)
+    n_repeats = len(splits)
     oof_lp = np.zeros((n_repeats, n))
     oof_surv = {h: np.zeros((n_repeats, n)) for h in horizons}
-    fold_c, chosen = [], []
     for r in range(n_repeats):
-        skf = StratifiedKFold(n_splits, shuffle=True, random_state=seed + r)
-        for tr, te in skf.split(X, event):
-            m = fit_model(X[tr], time[tr], event[tr], alphas, seed=seed + r)
+        for f in np.unique(splits[r]):
+            te = np.where(splits[r] == f)[0]
+            tr = np.where(splits[r] != f)[0]
+            m = fit_model(X[tr], time[tr], event[tr], alphas, seed=seed + r, prep_factory=prep_factory)
             lp_tr, lp_te = m.predict(X[tr]), m.predict(X[te])
             sd = lp_tr.std() if lp_tr.std() > 1e-12 else 1.0
             oof_lp[r, te] = (lp_te - lp_tr.mean()) / sd

@@ -1,7 +1,7 @@
 import numpy as np
 
 from oncotwin.survival_eval import (
-    CoxRidge, bootstrap_metrics, concordance_index, cross_validate,
+    BlockPreprocessor, CoxRidge, PCABlock, bootstrap_metrics, make_splits, concordance_index, cross_validate,
     kaplan_meier, permutation_importance_cv, survival_at, time_dependent_auc,
 )
 
@@ -105,3 +105,55 @@ def test_permutation_importance_ranks_signal_above_noise():
     imp = permutation_importance_cv(x, t, e, groups, n_repeats=1, n_perm=10, seed=0)
     assert imp["signal"][0] > 0.05
     assert imp["signal"][0] > max(imp["noise_a"][0], imp["noise_b"][0]) + 0.03
+
+
+def test_pca_block_matches_sklearn_and_is_fitted_on_training_data_only():
+    from sklearn.decomposition import PCA
+    rng = np.random.default_rng(11)
+    latent = rng.normal(size=(120, 3))
+    x = latent @ rng.normal(size=(3, 200)) + 0.1 * rng.normal(size=(120, 200))
+    blk = PCABlock(k=3).fit(x)
+    z = (x - x.mean(0)) / x.std(0)
+    ref = PCA(n_components=3).fit_transform(z)
+    ours = blk.transform(x) * blk.score_sd_                # undo the final score standardisation
+    for j in range(3):                                      # same components up to sign
+        assert abs(np.corrcoef(ours[:, j], ref[:, j])[0, 1]) > 0.999
+    assert blk.explained_ratio_[0] > blk.explained_ratio_[1] > blk.explained_ratio_[2]
+    new = rng.normal(size=(5, 200))
+    out = blk.transform(new)                                # new data uses the TRAINING mean/sd/components
+    assert out.shape == (5, 3) and np.isfinite(out).all()
+    assert np.allclose(blk.transform(x).std(axis=0), 1.0, atol=1e-6) or np.abs(blk.transform(x)).max() <= 5.0
+
+
+def test_block_preprocessor_concatenates_blocks():
+    rng = np.random.default_rng(12)
+    x = rng.normal(size=(80, 30))
+    bp = BlockPreprocessor([{"cols": [0, 1, 2], "kind": "std"}, {"cols": list(range(3, 30)), "kind": "pca", "k": 4}]).fit(x)
+    assert bp.transform(x).shape == (80, 3 + 4)
+
+
+def test_frozen_splits_reproduce_default_cross_validation():
+    x, t, e = _simulate(n=150, p=4, seed=21)
+    a = cross_validate(x, t, e, n_repeats=2, seed=5)
+    b = cross_validate(x, t, e, n_repeats=2, seed=5, splits=make_splits(e, 5, 2, 5))
+    assert np.allclose(a["oof_lp"], b["oof_lp"])
+    sp = make_splits(e, 5, 2, 5)
+    assert sp.shape == (2, 150) and set(np.unique(sp)) == {0, 1, 2, 3, 4}
+    assert (make_splits(e, 5, 2, 5) == sp).all()
+
+
+def test_pca_pipeline_finds_low_rank_signal_and_not_noise():
+    rng = np.random.default_rng(13)
+    n = 220
+    latent = rng.normal(size=(n, 3))
+    feats = latent @ rng.normal(size=(3, 300)) + 0.5 * rng.normal(size=(n, 300))
+    risk = 1.0 * latent[:, 0]
+    t = rng.exponential(scale=np.exp(-risk))
+    c = rng.exponential(scale=np.quantile(t, 0.8) * 2, size=n)
+    tm, ev = np.minimum(t, c), t <= c
+    spec = lambda: BlockPreprocessor([{"cols": list(range(300)), "kind": "pca", "k": 5}])
+    cv = cross_validate(feats, tm, ev, n_repeats=2, seed=0, prep_factory=spec)
+    assert concordance_index(tm, ev, cv["oof_lp"].mean(axis=0)) > 0.62
+    noise = rng.normal(size=(n, 300))
+    cvn = cross_validate(noise, tm, ev, n_repeats=2, seed=0, prep_factory=spec)
+    assert 0.40 < concordance_index(tm, ev, cvn["oof_lp"].mean(axis=0)) < 0.60

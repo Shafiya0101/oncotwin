@@ -108,11 +108,50 @@ cohort.
 
 ---
 
+## Extension experiments (December 2026)
+
+Everything here reuses the frozen patient splits, the paired bootstrap and the saved out-of-fold predictions of the main analysis, so the new numbers are directly comparable. Code: `analysis/extension/` (full instructions in `analysis/extension/README.md`). Tests: `tests/test_extension.py` (fake data, no API key needed).
+
+| Question | Script | Main finding (Lung1, 420 patients) |
+|---|---|---|
+| Do non-linear models find more than Cox? (decision tree, random survival forest, extra trees, gradient boosting) | `tree_models.py` | No clear gain. 1 of 24 paired comparisons was clear (boosting vs Cox on clinical data, +0.030). |
+| Which inputs do the models use? | `explain_shap_lime.py` | SHAP and LIME agree: tumour volume and age matter most. |
+| Does combining separate models (late fusion) beat one big model? | `late_fusion.py` | Small gain only for averaged clinical + volume (+0.013). |
+| Does a model built on Lung1 work on Radiogenomics? | `transfer.py` | Volume transferred best (C-index 0.607); foundation-model features near chance (0.527). |
+| Is a large language model better than the mechanistic twin? | `llm_survival.py`, `llm_forecast.py` | With the twin's inputs the LLM ties the twin (0.521 vs 0.515). Neither beats a simple volume model (0.586). |
+
+Run order (from the repo root, after `pip install -e ".[dev]"` and `pip install scikit-survival shap lime anthropic openai`):
+
+```bash
+python analysis/fm_ablation.py --cohort lung1      # frozen splits and Cox predictions (once)
+python analysis/fm_ablation.py --cohort radio
+python analysis/extension/tree_models.py --cohort lung1
+python analysis/extension/explain_shap_lime.py --cohort lung1 --model rsf --block clinical+volume
+python analysis/extension/late_fusion.py --cohort lung1
+python analysis/extension/transfer.py
+```
+
+LLM comparison (needs an API key in an environment variable, never in a file):
+
+```bash
+export OPENAI_API_KEY=...        # or ANTHROPIC_API_KEY for Claude; Windows cmd: set OPENAI_API_KEY=...
+python analysis/extension/llm_survival.py --cohort lung1 --provider openai --model <model-id> --limit 20   # pilot first
+```
+
+Notes and limits:
+- The mechanistic twin's risk uses age, stage and histology only; it gives the same risk whatever the tumour volume, which is why it scores near chance on real patients.
+- The synthetic forecasting test favours the twin, because the data come from the twin's own growth law.
+- The LLM may have seen public TCIA data in training. Patient IDs and dates are never sent. Only one model, one prompt and one run were tested.
+- Not done: own embedding extraction, crop-size sweep and a second encoder (they need raw CT, model weights and a GPU); pre-specified gene signatures (the signature file is a placeholder).
+- LLM answers and caches are not committed (`llm_cache.jsonl`, `predictions.csv`). Re-running after a library update can change some values by about 0.002.
+
+---
+
 ## Quickstart
 
 ```bash
 pip install -e ".[dev]"      # install
-make test                    # run the test suite (20 tests)
+make test                    # run the test suite
 make demo                    # forecast + living-twin figures
 make imaging-demo            # scan -> segmentation -> twin figure
 make analysis                # train + prove the calibration fix

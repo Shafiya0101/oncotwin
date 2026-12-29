@@ -1,0 +1,64 @@
+{
+  "config": {
+    "provider": "openai",
+    "model": "gpt-6.3-astra",
+    "limit": null,
+    "samples": 1,
+    "warmup": 2,
+    "bootstrap": 1000,
+    "seed": 42,
+    "workers": 4,
+    "mock": false,
+    "out": "C:\\Users\\Shafiya Kausar\\Desktop\\Aivancity\\PGE 5\\Ai for Health\\Multimodal Cancer Digital Twin\\oncotwin-repo\\analysis\\outputs\\llm_forecast"
+  },
+  "unparsable_patients": 0,
+  "summary": {
+    "twin: heuristic": {
+      "mae": 15.878984091511006,
+      "coverage90": 0.30625,
+      "mean_width": 11.343569737197905,
+      "n_points": 160
+    },
+    "twin: learned": {
+      "mae": 14.418018511857884,
+      "coverage90": 0.3625,
+      "mean_width": 14.43464689831336,
+      "n_points": 160
+    },
+    "twin: learned + noise": {
+      "mae": 13.312585300166058,
+      "coverage90": 0.95625,
+      "mean_width": 90.9689174224566,
+      "n_points": 160
+    },
+    "LLM: gpt-6.3-astra": {
+      "mae": 260.3910730811234,
+      "coverage90": 0.50625,
+      "mean_width": 676.9424999999999,
+      "n_points": 160
+    }
+  },
+  "mae_difference_vs_llm": {
+    "twin: heuristic": {
+      "mean_diff_mae": -244.5120889896124,
+      "ci": [
+        -273.7188113433324,
+        -215.1001280248247
+      ]
+    },
+    "twin: learned": {
+      "mean_diff_mae": -245.9730545692655,
+      "ci": [
+        -276.57190337488527,
+        -215.7005291265769
+      ]
+    },
+    "twin: learned + noise": {
+      "mean_diff_mae": -247.07848778095735,
+      "ci": [
+        -277.74527376606073,
+        -216.88644097630979
+      ]
+    }
+  }
+}

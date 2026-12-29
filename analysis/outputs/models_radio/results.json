@@ -1,0 +1,2887 @@
+{
+  "config": {
+    "cohort": "radio",
+    "clinical": null,
+    "radiomics": null,
+    "fm": null,
+    "omics": null,
+    "time_source": "primary",
+    "exclude_inconsistent": false,
+    "centroids": null,
+    "max_components": 1,
+    "fm_dir": null,
+    "splits_file": null,
+    "pca": 10,
+    "bootstrap": 1000,
+    "seed": 42,
+    "calib_month": 24,
+    "horizons_months": null,
+    "models": [
+      "tree",
+      "rsf",
+      "est",
+      "gbsa"
+    ],
+    "blocks": [
+      "volume",
+      "clinical",
+      "fm",
+      "clinical+volume",
+      "clinical+fm"
+    ],
+    "repeats": null,
+    "n_jobs": -1,
+    "out": null,
+    "n_patients": 116,
+    "n_events": 41,
+    "repeats_used": 10
+  },
+  "hyperparameters": {
+    "tree": "SurvivalTree; max_depth in {2,3,4} x min_samples_leaf in {10,20,40} chosen by inner 3-fold C-index",
+    "rsf": "RandomSurvivalForest; 300 trees, min_samples_leaf=15, max_features='sqrt'",
+    "est": "ExtraSurvivalTrees; 300 trees, min_samples_leaf=15, max_features='sqrt'",
+    "gbsa": "GradientBoostingSurvivalAnalysis; 150 trees, learning_rate=0.05, max_depth=2, subsample=0.7"
+  },
+  "tree_choices": {
+    "tree|volume": [
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      }
+    ],
+    "tree|clinical": [
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      }
+    ],
+    "tree|fm": [
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      }
+    ],
+    "tree|clinical+volume": [
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      }
+    ],
+    "tree|clinical+fm": [
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      {
+        "max_depth": 2,
+        "min_samples_leaf": 40
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      }
+    ]
+  },
+  "bootstrap": {
+    "models": {
+      "cox|volume": {
+        "c": 0.5496442932261058,
+        "c_ci": [
+          0.44641180860767893,
+          0.6572631621886107
+        ],
+        "auc": [
+          0.5555140723513112,
+          0.5638486976761574
+        ],
+        "auc_ci": [
+          [
+            0.39858465678776467,
+            0.7047931777107286
+          ],
+          [
+            0.42654571305370265,
+            0.7043403547403986
+          ]
+        ]
+      },
+      "cox|clinical": {
+        "c": 0.6532632230126817,
+        "c_ci": [
+          0.561925268457823,
+          0.7478036443209674
+        ],
+        "auc": [
+          0.7183293754872547,
+          0.6689350542732273
+        ],
+        "auc_ci": [
+          [
+            0.5849383656606121,
+            0.8334776561580584
+          ],
+          [
+            0.5384436243888893,
+            0.7920459873184061
+          ]
+        ]
+      },
+      "cox|fm": {
+        "c": 0.6362511599133931,
+        "c_ci": [
+          0.5508339370389884,
+          0.718740077824566
+        ],
+        "auc": [
+          0.7081732795641311,
+          0.6397155683622298
+        ],
+        "auc_ci": [
+          [
+            0.5975887680182506,
+            0.8077531388752598
+          ],
+          [
+            0.5111115418288034,
+            0.7629604067201534
+          ]
+        ]
+      },
+      "cox|clinical+volume": {
+        "c": 0.6520259820600062,
+        "c_ci": [
+          0.5612787729523789,
+          0.7471438110674824
+        ],
+        "auc": [
+          0.7124318680198534,
+          0.6639608360438148
+        ],
+        "auc_ci": [
+          [
+            0.5840006032539007,
+            0.8293935799931414
+          ],
+          [
+            0.533653268434938,
+            0.7858644015628922
+          ]
+        ]
+      },
+      "cox|clinical+fm": {
+        "c": 0.6668728734921126,
+        "c_ci": [
+          0.5765176094583089,
+          0.7615964799419371
+        ],
+        "auc": [
+          0.7396828398993525,
+          0.6661832734694172
+        ],
+        "auc_ci": [
+          [
+            0.6154041993018893,
+            0.852035092781141
+          ],
+          [
+            0.5352393568054974,
+            0.7864635755041681
+          ]
+        ]
+      },
+      "tree|volume": {
+        "c": 0.5236622332199196,
+        "c_ci": [
+          0.42295258979165196,
+          0.6298193418476943
+        ],
+        "auc": [
+          0.5688063241801518,
+          0.5166557466310666
+        ],
+        "auc_ci": [
+          [
+            0.42808211837507026,
+            0.7055193917138881
+          ],
+          [
+            0.3790862886440846,
+            0.6580452463990498
+          ]
+        ]
+      },
+      "tree|clinical": {
+        "c": 0.5759356634704609,
+        "c_ci": [
+          0.48678796117330453,
+          0.6682253091481616
+        ],
+        "auc": [
+          0.6144100400801638,
+          0.5841995455603388
+        ],
+        "auc_ci": [
+          [
+            0.4772382154087824,
+            0.7559163178233826
+          ],
+          [
+            0.45802344752894847,
+            0.7034834982305607
+          ]
+        ]
+      },
+      "tree|fm": {
+        "c": 0.5409836065573771,
+        "c_ci": [
+          0.4406460781122062,
+          0.6300048095772948
+        ],
+        "auc": [
+          0.5848995513978195,
+          0.5176994471350495
+        ],
+        "auc_ci": [
+          [
+            0.447883726715628,
+            0.7125804130379836
+          ],
+          [
+            0.3807797302722229,
+            0.6472302166759663
+          ]
+        ]
+      },
+      "tree|clinical+volume": {
+        "c": 0.5496442932261058,
+        "c_ci": [
+          0.4579151676920963,
+          0.6468691560646062
+        ],
+        "auc": [
+          0.5827729427207249,
+          0.5594779982401634
+        ],
+        "auc_ci": [
+          [
+            0.444571975493381,
+            0.7247424528587757
+          ],
+          [
+            0.43165773665643264,
+            0.6863591461760223
+          ]
+        ]
+      },
+      "tree|clinical+fm": {
+        "c": 0.5075781008351377,
+        "c_ci": [
+          0.41284415287435466,
+          0.6004809882263771
+        ],
+        "auc": [
+          0.5559243205929457,
+          0.49576215379215255
+        ],
+        "auc_ci": [
+          [
+            0.41247389218371167,
+            0.6822296232349189
+          ],
+          [
+            0.35293351347627233,
+            0.6356270265818879
+          ]
+        ]
+      },
+      "rsf|volume": {
+        "c": 0.5270646458397773,
+        "c_ci": [
+          0.42437865112083734,
+          0.6370322328831325
+        ],
+        "auc": [
+          0.5667476833280501,
+          0.5404438302684587
+        ],
+        "auc_ci": [
+          [
+            0.4188287649960676,
+            0.7060318488618106
+          ],
+          [
+            0.4014606013777065,
+            0.689373020342801
+          ]
+        ]
+      },
+      "rsf|clinical": {
+        "c": 0.5926384163315805,
+        "c_ci": [
+          0.5034592351385568,
+          0.6740990583891046
+        ],
+        "auc": [
+          0.6553508938510407,
+          0.6073165708635291
+        ],
+        "auc_ci": [
+          [
+            0.5299372304241109,
+            0.7680622227844371
+          ],
+          [
+            0.48887355702369667,
+            0.7199284686583654
+          ]
+        ]
+      },
+      "rsf|fm": {
+        "c": 0.6009897927621404,
+        "c_ci": [
+          0.5131206417300189,
+          0.6872278935527253
+        ],
+        "auc": [
+          0.6598581683574302,
+          0.5813536986995677
+        ],
+        "auc_ci": [
+          [
+            0.5296084653384775,
+            0.7685403066693253
+          ],
+          [
+            0.448671030780371,
+            0.7088344609690295
+          ]
+        ]
+      },
+      "rsf|clinical+volume": {
+        "c": 0.6105784101453758,
+        "c_ci": [
+          0.5207205254387336,
+          0.6973009886017422
+        ],
+        "auc": [
+          0.6694888780292402,
+          0.633053618344195
+        ],
+        "auc_ci": [
+          [
+            0.5438602605933431,
+            0.788322705985595
+          ],
+          [
+            0.5123498583632127,
+            0.7511034830682803
+          ]
+        ]
+      },
+      "rsf|clinical+fm": {
+        "c": 0.6473863284874729,
+        "c_ci": [
+          0.5575666515972557,
+          0.7240145319223601
+        ],
+        "auc": [
+          0.7304065379945993,
+          0.639298406803085
+        ],
+        "auc_ci": [
+          [
+            0.6126913839693697,
+            0.8321941275131063
+          ],
+          [
+            0.5106591932260378,
+            0.7596003842045576
+          ]
+        ]
+      },
+      "est|volume": {
+        "c": 0.5793380760903186,
+        "c_ci": [
+          0.4741509119493138,
+          0.6866913378618115
+        ],
+        "auc": [
+          0.6061241088455656,
+          0.588474153976307
+        ],
+        "auc_ci": [
+          [
+            0.4591999218336956,
+            0.7431181034117647
+          ],
+          [
+            0.45187005532188584,
+            0.7343395149197898
+          ]
+        ]
+      },
+      "est|clinical": {
+        "c": 0.5363439529848438,
+        "c_ci": [
+          0.44867288993073295,
+          0.6237963664155171
+        ],
+        "auc": [
+          0.5786843073323282,
+          0.5365195478445258
+        ],
+        "auc_ci": [
+          [
+            0.4490662276097351,
+            0.6982261010581322
+          ],
+          [
+            0.4097547565691321,
+            0.6532002613926718
+          ]
+        ]
+      },
+      "est|fm": {
+        "c": 0.6368697803897309,
+        "c_ci": [
+          0.5509143905929486,
+          0.7256223747650469
+        ],
+        "auc": [
+          0.7090972503416816,
+          0.627776888999634
+        ],
+        "auc_ci": [
+          [
+            0.5885147449959995,
+            0.8224392346322531
+          ],
+          [
+            0.4980652088512663,
+            0.7564259476552861
+          ]
+        ]
+      },
+      "est|clinical+volume": {
+        "c": 0.5446953294154037,
+        "c_ci": [
+          0.4549157765209655,
+          0.6350461831591063
+        ],
+        "auc": [
+          0.5942563032213105,
+          0.5528089688061111
+        ],
+        "auc_ci": [
+          [
+            0.4669534671217798,
+            0.7158016815071925
+          ],
+          [
+            0.42888001792319347,
+            0.6693164471954645
+          ]
+        ]
+      },
+      "est|clinical+fm": {
+        "c": 0.5904732446643984,
+        "c_ci": [
+          0.5016509617620909,
+          0.6756135651054505
+        ],
+        "auc": [
+          0.6623371521242869,
+          0.5922842226860626
+        ],
+        "auc_ci": [
+          [
+            0.5417655211897328,
+            0.7807212941529746
+          ],
+          [
+            0.461674424948431,
+            0.7111365842560318
+          ]
+        ]
+      },
+      "gbsa|volume": {
+        "c": 0.4450974327250232,
+        "c_ci": [
+          0.3488990739867021,
+          0.5370735190000009
+        ],
+        "auc": [
+          0.45413101436046877,
+          0.4286547834757847
+        ],
+        "auc_ci": [
+          [
+            0.3053195924708149,
+            0.5947327594648474
+          ],
+          [
+            0.29444406817967245,
+            0.5598228749830105
+          ]
+        ]
+      },
+      "gbsa|clinical": {
+        "c": 0.6130528920507269,
+        "c_ci": [
+          0.5276251850502967,
+          0.7059074534004309
+        ],
+        "auc": [
+          0.6706622991629102,
+          0.6199190933925846
+        ],
+        "auc_ci": [
+          [
+            0.5365566380773499,
+            0.7908641309794657
+          ],
+          [
+            0.4935778034631471,
+            0.7442072189999472
+          ]
+        ]
+      },
+      "gbsa|fm": {
+        "c": 0.5709866996597588,
+        "c_ci": [
+          0.47738376985093317,
+          0.6591777321972013
+        ],
+        "auc": [
+          0.616222374044469,
+          0.5509058547782519
+        ],
+        "auc_ci": [
+          [
+            0.49231956312014696,
+            0.7298964935653797
+          ],
+          [
+            0.41333632923351343,
+            0.6882193783289868
+          ]
+        ]
+      },
+      "gbsa|clinical+volume": {
+        "c": 0.6102690999072069,
+        "c_ci": [
+          0.5202596988998263,
+          0.7025313079300314
+        ],
+        "auc": [
+          0.6708483818685562,
+          0.6054469159710962
+        ],
+        "auc_ci": [
+          [
+            0.5428553108070203,
+            0.7915819205845102
+          ],
+          [
+            0.4794127858275321,
+            0.7358269749780375
+          ]
+        ]
+      },
+      "gbsa|clinical+fm": {
+        "c": 0.6093411691927003,
+        "c_ci": [
+          0.5159807917492344,
+          0.7010027155084172
+        ],
+        "auc": [
+          0.6698236873742832,
+          0.5905714734406915
+        ],
+        "auc_ci": [
+          [
+            0.5385608279082081,
+            0.7858992031068864
+          ],
+          [
+            0.45754196620735116,
+            0.719121663074724
+          ]
+        ]
+      }
+    },
+    "pairs": {
+      "tree|volume - cox|volume": {
+        "delta": -0.02598206000618619,
+        "ci": [
+          -0.10046793238115943,
+          0.05224040915084574
+        ],
+        "excludes_zero": false
+      },
+      "tree|clinical - cox|clinical": {
+        "delta": -0.07732755954222081,
+        "ci": [
+          -0.17596979490975384,
+          0.011186338629396372
+        ],
+        "excludes_zero": false
+      },
+      "tree|fm - cox|fm": {
+        "delta": -0.095267553356016,
+        "ci": [
+          -0.15496248153128472,
+          -0.03739773444686665
+        ],
+        "excludes_zero": true
+      },
+      "tree|clinical+volume - cox|clinical+volume": {
+        "delta": -0.10238168883390042,
+        "ci": [
+          -0.18833511270245,
+          -0.022587832847099993
+        ],
+        "excludes_zero": true
+      },
+      "tree|clinical+fm - cox|clinical+fm": {
+        "delta": -0.1592947726569749,
+        "ci": [
+          -0.2284473640595526,
+          -0.09083892578540972
+        ],
+        "excludes_zero": true
+      },
+      "rsf|volume - cox|volume": {
+        "delta": -0.02257964738632845,
+        "ci": [
+          -0.08648077793830282,
+          0.05117505501856111
+        ],
+        "excludes_zero": false
+      },
+      "rsf|clinical - cox|clinical": {
+        "delta": -0.06062480668110115,
+        "ci": [
+          -0.16862273358733726,
+          0.0407196213862803
+        ],
+        "excludes_zero": false
+      },
+      "rsf|fm - cox|fm": {
+        "delta": -0.03526136715125272,
+        "ci": [
+          -0.07206254080423635,
+          -0.0015142275764805572
+        ],
+        "excludes_zero": true
+      },
+      "rsf|clinical+volume - cox|clinical+volume": {
+        "delta": -0.04144757191463033,
+        "ci": [
+          -0.12268861467490327,
+          0.03429004027646558
+        ],
+        "excludes_zero": false
+      },
+      "rsf|clinical+fm - cox|clinical+fm": {
+        "delta": -0.019486545004639644,
+        "ci": [
+          -0.09077134764348163,
+          0.045660003684695985
+        ],
+        "excludes_zero": false
+      },
+      "est|volume - cox|volume": {
+        "delta": 0.02969378286421287,
+        "ci": [
+          -0.03670396924743736,
+          0.10532341871964511
+        ],
+        "excludes_zero": false
+      },
+      "est|clinical - cox|clinical": {
+        "delta": -0.11691927002783786,
+        "ci": [
+          -0.21266292064644557,
+          -0.034809493179133
+        ],
+        "excludes_zero": true
+      },
+      "est|fm - cox|fm": {
+        "delta": 0.0006186204763377612,
+        "ci": [
+          -0.04285707873406073,
+          0.048842612976824254
+        ],
+        "excludes_zero": false
+      },
+      "est|clinical+volume - cox|clinical+volume": {
+        "delta": -0.10733065264460251,
+        "ci": [
+          -0.19784751598561645,
+          -0.024263952923714763
+        ],
+        "excludes_zero": true
+      },
+      "est|clinical+fm - cox|clinical+fm": {
+        "delta": -0.07639962882771412,
+        "ci": [
+          -0.14915220458741527,
+          -0.007290410751795429
+        ],
+        "excludes_zero": true
+      },
+      "gbsa|volume - cox|volume": {
+        "delta": -0.10454686050108253,
+        "ci": [
+          -0.21663923607906543,
+          0.005512013009755425
+        ],
+        "excludes_zero": false
+      },
+      "gbsa|clinical - cox|clinical": {
+        "delta": -0.04021033096195481,
+        "ci": [
+          -0.08896892106887823,
+          0.0035427847204726605
+        ],
+        "excludes_zero": false
+      },
+      "gbsa|fm - cox|fm": {
+        "delta": -0.0652644602536343,
+        "ci": [
+          -0.1087958935523747,
+          -0.020990319042661628
+        ],
+        "excludes_zero": true
+      },
+      "gbsa|clinical+volume - cox|clinical+volume": {
+        "delta": -0.04175688215279927,
+        "ci": [
+          -0.1048688410305637,
+          0.011721662349150163
+        ],
+        "excludes_zero": false
+      },
+      "gbsa|clinical+fm - cox|clinical+fm": {
+        "delta": -0.057531704299412234,
+        "ci": [
+          -0.10636225485291177,
+          -0.009526064990550922
+        ],
+        "excludes_zero": true
+      },
+      "tree|fm - cox|volume": {
+        "delta": -0.008660686668728657,
+        "ci": [
+          -0.10833497696142112,
+          0.09046905925189641
+        ],
+        "excludes_zero": false
+      },
+      "rsf|fm - cox|volume": {
+        "delta": 0.05134549953603462,
+        "ci": [
+          -0.0561617500261631,
+          0.15293242803413853
+        ],
+        "excludes_zero": false
+      },
+      "est|fm - cox|volume": {
+        "delta": 0.0872254871636251,
+        "ci": [
+          -0.012379730306761006,
+          0.18316123969533835
+        ],
+        "excludes_zero": false
+      },
+      "gbsa|fm - cox|volume": {
+        "delta": 0.02134240643365304,
+        "ci": [
+          -0.08080559405738665,
+          0.1217233004289854
+        ],
+        "excludes_zero": false
+      }
+    },
+    "n_boot": 1000
+  },
+  "calibration": {
+    "cox|volume": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 12,
+          "mean_predicted": 0.76830531109984,
+          "observed_km": 0.861244019138756,
+          "obs_ci": [
+            0.7054988662131518,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 8,
+          "mean_predicted": 0.7886415136560206,
+          "observed_km": 0.9090909090909091,
+          "obs_ci": [
+            0.7727272727272727,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 7,
+          "mean_predicted": 0.7922092739804536,
+          "observed_km": 0.8181818181818181,
+          "obs_ci": [
+            0.6521739130434782,
+            0.9565217391304348
+          ]
+        },
+        {
+          "n": 23,
+          "events": 5,
+          "mean_predicted": 0.7970793089246758,
+          "observed_km": 0.7619047619047618,
+          "obs_ci": [
+            0.5601449275362318,
+            0.9258831521739125
+          ]
+        },
+        {
+          "n": 23,
+          "events": 9,
+          "mean_predicted": 0.8029397898481261,
+          "observed_km": 0.5966183574879227,
+          "obs_ci": [
+            0.4051421404682274,
+            0.8036231884057967
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.09614345801991812
+    },
+    "cox|fm": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 10,
+          "mean_predicted": 0.6549189715698316,
+          "observed_km": 0.7405303030303031,
+          "obs_ci": [
+            0.5359100877192983,
+            0.9139513339920948
+          ]
+        },
+        {
+          "n": 23,
+          "events": 12,
+          "mean_predicted": 0.7593533114058907,
+          "observed_km": 0.5722779635823114,
+          "obs_ci": [
+            0.33828661327231124,
+            0.7662915601023017
+          ]
+        },
+        {
+          "n": 23,
+          "events": 8,
+          "mean_predicted": 0.8036157431585222,
+          "observed_km": 0.8198757763975156,
+          "obs_ci": [
+            0.6631578947368422,
+            0.9555830039525691
+          ]
+        },
+        {
+          "n": 23,
+          "events": 7,
+          "mean_predicted": 0.8357542414833298,
+          "observed_km": 0.8636363636363635,
+          "obs_ci": [
+            0.7272727272727272,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 4,
+          "mean_predicted": 0.8769475571574866,
+          "observed_km": 0.9523809523809523,
+          "obs_ci": [
+            0.8421052631578947,
+            1.0
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.07851416050991357
+    },
+    "cox|clinical+volume": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 15,
+          "mean_predicted": 0.7229559664772053,
+          "observed_km": 0.5932539682539683,
+          "obs_ci": [
+            0.3737847222222222,
+            0.7993402777777777
+          ]
+        },
+        {
+          "n": 23,
+          "events": 10,
+          "mean_predicted": 0.783776794363774,
+          "observed_km": 0.7727272727272726,
+          "obs_ci": [
+            0.5909090909090908,
+            0.9523809523809523
+          ]
+        },
+        {
+          "n": 23,
+          "events": 5,
+          "mean_predicted": 0.7993562100438539,
+          "observed_km": 0.861244019138756,
+          "obs_ci": [
+            0.6727556818181819,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 8,
+          "mean_predicted": 0.8088696350685763,
+          "observed_km": 0.8649885583524028,
+          "obs_ci": [
+            0.7256211180124225,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 3,
+          "mean_predicted": 0.8241045310947364,
+          "observed_km": 0.8636363636363635,
+          "obs_ci": [
+            0.7272727272727272,
+            0.9565217391304348
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.06026184438073624
+    },
+    "cox|clinical+fm": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 16,
+          "mean_predicted": 0.7113084257637038,
+          "observed_km": 0.523809523809524,
+          "obs_ci": [
+            0.2894791666666666,
+            0.7138020833333331
+          ]
+        },
+        {
+          "n": 23,
+          "events": 10,
+          "mean_predicted": 0.781087820128715,
+          "observed_km": 0.8198757763975156,
+          "obs_ci": [
+            0.6453260869565218,
+            0.9565217391304348
+          ]
+        },
+        {
+          "n": 23,
+          "events": 4,
+          "mean_predicted": 0.7972323882796808,
+          "observed_km": 0.9068181818181819,
+          "obs_ci": [
+            0.7676767676767676,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 8,
+          "mean_predicted": 0.8132600225533793,
+          "observed_km": 0.7760869565217391,
+          "obs_ci": [
+            0.608695652173913,
+            0.9130434782608696
+          ]
+        },
+        {
+          "n": 23,
+          "events": 3,
+          "mean_predicted": 0.832476528553021,
+          "observed_km": 0.9523809523809523,
+          "obs_ci": [
+            0.85,
+            1.0
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.0993564841313655
+    },
+    "tree|volume": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 12,
+          "mean_predicted": 0.5732604747458708,
+          "observed_km": 0.5934782608695653,
+          "obs_ci": [
+            0.4068181818181818,
+            0.8122455533596837
+          ]
+        },
+        {
+          "n": 23,
+          "events": 5,
+          "mean_predicted": 0.7873663662981814,
+          "observed_km": 0.9109730848861284,
+          "obs_ci": [
+            0.7752309782608696,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 4,
+          "mean_predicted": 0.82600679552973,
+          "observed_km": 1.0,
+          "obs_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 14,
+          "mean_predicted": 0.84691799988912,
+          "observed_km": 0.6407322654462243,
+          "obs_ci": [
+            0.45766590389016026,
+            0.8150858123569793
+          ]
+        },
+        {
+          "n": 23,
+          "events": 6,
+          "mean_predicted": 0.9104254691811292,
+          "observed_km": 0.8130434782608695,
+          "obs_ci": [
+            0.6471014492753623,
+            0.9545454545454546
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.12338002397120891
+    },
+    "tree|fm": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 8,
+          "mean_predicted": 0.6583226240001382,
+          "observed_km": 0.7405303030303031,
+          "obs_ci": [
+            0.5416666666666667,
+            0.9109848484848484
+          ]
+        },
+        {
+          "n": 23,
+          "events": 10,
+          "mean_predicted": 0.7667237084724678,
+          "observed_km": 0.7322654462242563,
+          "obs_ci": [
+            0.5533407928388747,
+            0.9090909090909091
+          ]
+        },
+        {
+          "n": 23,
+          "events": 7,
+          "mean_predicted": 0.8106124646189888,
+          "observed_km": 0.9047619047619047,
+          "obs_ci": [
+            0.7619047619047619,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 11,
+          "mean_predicted": 0.8533329094495873,
+          "observed_km": 0.7191892775416803,
+          "obs_ci": [
+            0.5166076464030428,
+            0.8695652173913043
+          ]
+        },
+        {
+          "n": 23,
+          "events": 5,
+          "mean_predicted": 0.9063212972628787,
+          "observed_km": 0.8636363636363635,
+          "obs_ci": [
+            0.7204545454545455,
+            1.0
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.0775691246466517
+    },
+    "tree|clinical+volume": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 11,
+          "mean_predicted": 0.6331571163989207,
+          "observed_km": 0.6956521739130435,
+          "obs_ci": [
+            0.4782608695652174,
+            0.8750000000000001
+          ]
+        },
+        {
+          "n": 23,
+          "events": 5,
+          "mean_predicted": 0.7224467899370525,
+          "observed_km": 0.9015151515151515,
+          "obs_ci": [
+            0.7698587537781911,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 9,
+          "mean_predicted": 0.8135030538167242,
+          "observed_km": 0.7826086956521738,
+          "obs_ci": [
+            0.6086956521739131,
+            0.9358695652173904
+          ]
+        },
+        {
+          "n": 23,
+          "events": 10,
+          "mean_predicted": 0.8643171691258427,
+          "observed_km": 0.6956521739130435,
+          "obs_ci": [
+            0.5217391304347826,
+            0.8923913043478251
+          ]
+        },
+        {
+          "n": 23,
+          "events": 6,
+          "mean_predicted": 0.9161119412378957,
+          "observed_km": 0.9,
+          "obs_ci": [
+            0.7556547619047619,
+            1.0
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.09119735752401607
+    },
+    "tree|clinical+fm": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 8,
+          "mean_predicted": 0.6688016015125124,
+          "observed_km": 0.8181818181818181,
+          "obs_ci": [
+            0.6218750000000001,
+            0.9545454545454546
+          ]
+        },
+        {
+          "n": 23,
+          "events": 8,
+          "mean_predicted": 0.7537573600235304,
+          "observed_km": 0.7142028985507246,
+          "obs_ci": [
+            0.5131105743424584,
+            0.8762787723785163
+          ]
+        },
+        {
+          "n": 23,
+          "events": 8,
+          "mean_predicted": 0.8087615324881241,
+          "observed_km": 0.7826086956521738,
+          "obs_ci": [
+            0.6086956521739131,
+            0.9130434782608696
+          ]
+        },
+        {
+          "n": 23,
+          "events": 9,
+          "mean_predicted": 0.8494198187239452,
+          "observed_km": 0.8095238095238094,
+          "obs_ci": [
+            0.619047619047619,
+            0.9523809523809523
+          ]
+        },
+        {
+          "n": 23,
+          "events": 8,
+          "mean_predicted": 0.9093113640675053,
+          "observed_km": 0.8198757763975156,
+          "obs_ci": [
+            0.6460688405797101,
+            0.9565217391304348
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.06957775680325529
+    },
+    "rsf|volume": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 11,
+          "mean_predicted": 0.6356539456236274,
+          "observed_km": 0.6391304347826088,
+          "obs_ci": [
+            0.44612016908212565,
+            0.826086956521739
+          ]
+        },
+        {
+          "n": 23,
+          "events": 6,
+          "mean_predicted": 0.7674675911877888,
+          "observed_km": 0.8181818181818181,
+          "obs_ci": [
+            0.6363636363636365,
+            0.9565217391304348
+          ]
+        },
+        {
+          "n": 23,
+          "events": 7,
+          "mean_predicted": 0.8272538061703564,
+          "observed_km": 1.0,
+          "obs_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 9,
+          "mean_predicted": 0.8536819388727693,
+          "observed_km": 0.7655502392344498,
+          "obs_ci": [
+            0.5757575757575757,
+            0.95
+          ]
+        },
+        {
+          "n": 23,
+          "events": 8,
+          "mean_predicted": 0.8800744769287988,
+          "observed_km": 0.7304347826086957,
+          "obs_ci": [
+            0.529483695652174,
+            0.9109730848861284
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.09217040930865304
+    },
+    "rsf|fm": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 10,
+          "mean_predicted": 0.7278882298758486,
+          "observed_km": 0.7405303030303031,
+          "obs_ci": [
+            0.5434659090909092,
+            0.9354166666666659
+          ]
+        },
+        {
+          "n": 23,
+          "events": 11,
+          "mean_predicted": 0.7638503080022431,
+          "observed_km": 0.7111699084668193,
+          "obs_ci": [
+            0.5192934782608695,
+            0.9075
+          ]
+        },
+        {
+          "n": 23,
+          "events": 9,
+          "mean_predicted": 0.7905723213728967,
+          "observed_km": 0.6727688787185355,
+          "obs_ci": [
+            0.45961210571184996,
+            0.8608695652173913
+          ]
+        },
+        {
+          "n": 23,
+          "events": 6,
+          "mean_predicted": 0.8180398271708672,
+          "observed_km": 0.9090909090909091,
+          "obs_ci": [
+            0.7826086956521738,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 5,
+          "mean_predicted": 0.8578455403424098,
+          "observed_km": 0.9090909090909091,
+          "obs_ci": [
+            0.7727272727272727,
+            1.0
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.06463238354696904
+    },
+    "rsf|clinical+volume": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 11,
+          "mean_predicted": 0.740628376341737,
+          "observed_km": 0.6743827160493827,
+          "obs_ci": [
+            0.44343149038461527,
+            0.8664351851851851
+          ]
+        },
+        {
+          "n": 23,
+          "events": 7,
+          "mean_predicted": 0.7690702478045858,
+          "observed_km": 0.826086956521739,
+          "obs_ci": [
+            0.6521739130434783,
+            0.9565217391304348
+          ]
+        },
+        {
+          "n": 23,
+          "events": 11,
+          "mean_predicted": 0.7923551438120908,
+          "observed_km": 0.8181818181818181,
+          "obs_ci": [
+            0.6666666666666666,
+            0.9565217391304348
+          ]
+        },
+        {
+          "n": 23,
+          "events": 9,
+          "mean_predicted": 0.816375653321414,
+          "observed_km": 0.7142857142857142,
+          "obs_ci": [
+            0.5227225672877847,
+            0.8974999999999999
+          ]
+        },
+        {
+          "n": 23,
+          "events": 3,
+          "mean_predicted": 0.831740443564348,
+          "observed_km": 0.908695652173913,
+          "obs_ci": [
+            0.7736024844720497,
+            1.0
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.06563217287806765
+    },
+    "rsf|clinical+fm": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 10,
+          "mean_predicted": 0.7370052745351908,
+          "observed_km": 0.6743827160493827,
+          "obs_ci": [
+            0.461687979539642,
+            0.8596891534391533
+          ]
+        },
+        {
+          "n": 23,
+          "events": 13,
+          "mean_predicted": 0.771878790900228,
+          "observed_km": 0.6521739130434783,
+          "obs_ci": [
+            0.4782608695652173,
+            0.8260869565217391
+          ]
+        },
+        {
+          "n": 23,
+          "events": 9,
+          "mean_predicted": 0.7906364198874131,
+          "observed_km": 0.8198757763975156,
+          "obs_ci": [
+            0.6376811594202898,
+            0.9545454545454546
+          ]
+        },
+        {
+          "n": 23,
+          "events": 4,
+          "mean_predicted": 0.8120081344085657,
+          "observed_km": 0.9,
+          "obs_ci": [
+            0.7430921052631579,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 5,
+          "mean_predicted": 0.8425294868614133,
+          "observed_km": 0.9090909090909091,
+          "obs_ci": [
+            0.782608695652174,
+            1.0
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.07313262425843442
+    },
+    "est|volume": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 9,
+          "mean_predicted": 0.7753338936930579,
+          "observed_km": 0.9090909090909091,
+          "obs_ci": [
+            0.7727272727272727,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 14,
+          "mean_predicted": 0.7846465438049716,
+          "observed_km": 0.6190476190476191,
+          "obs_ci": [
+            0.409090909090909,
+            0.8095238095238095
+          ]
+        },
+        {
+          "n": 23,
+          "events": 5,
+          "mean_predicted": 0.790690634253694,
+          "observed_km": 0.9565217391304348,
+          "obs_ci": [
+            0.8695652173913043,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 3,
+          "mean_predicted": 0.7958406305912997,
+          "observed_km": 0.9047619047619047,
+          "obs_ci": [
+            0.75,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 10,
+          "mean_predicted": 0.8023842429312442,
+          "observed_km": 0.5507246376811594,
+          "obs_ci": [
+            0.3478260869565218,
+            0.7760869565217391
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.16488292480869343
+    },
+    "est|fm": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 12,
+          "mean_predicted": 0.7688217807638439,
+          "observed_km": 0.7372134038800704,
+          "obs_ci": [
+            0.5547500000000001,
+            0.9126984126984127
+          ]
+        },
+        {
+          "n": 23,
+          "events": 9,
+          "mean_predicted": 0.7823417956032458,
+          "observed_km": 0.7688787185354691,
+          "obs_ci": [
+            0.5921325051759834,
+            0.9130434782608696
+          ]
+        },
+        {
+          "n": 23,
+          "events": 9,
+          "mean_predicted": 0.7915559138792849,
+          "observed_km": 0.7727272727272726,
+          "obs_ci": [
+            0.6041304347826086,
+            0.9130434782608696
+          ]
+        },
+        {
+          "n": 23,
+          "events": 7,
+          "mean_predicted": 0.799002705248355,
+          "observed_km": 0.8608695652173913,
+          "obs_ci": [
+            0.6844822654462243,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 4,
+          "mean_predicted": 0.8097327232286168,
+          "observed_km": 0.8181818181818181,
+          "obs_ci": [
+            0.6363636363636365,
+            0.9565217391304348
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.02688428902997567
+    },
+    "est|clinical+volume": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 8,
+          "mean_predicted": 0.7698101873971916,
+          "observed_km": 0.9090909090909091,
+          "obs_ci": [
+            0.7826086956521741,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 11,
+          "mean_predicted": 0.7814448832715581,
+          "observed_km": 0.7164983164983164,
+          "obs_ci": [
+            0.491248361013986,
+            0.8664570393374741
+          ]
+        },
+        {
+          "n": 23,
+          "events": 9,
+          "mean_predicted": 0.78879614306557,
+          "observed_km": 0.7743271221532092,
+          "obs_ci": [
+            0.5934782608695652,
+            0.9545454545454546
+          ]
+        },
+        {
+          "n": 23,
+          "events": 7,
+          "mean_predicted": 0.7973950187051773,
+          "observed_km": 0.8198757763975156,
+          "obs_ci": [
+            0.6391304347826088,
+            0.9565217391304348
+          ]
+        },
+        {
+          "n": 23,
+          "events": 6,
+          "mean_predicted": 0.8074795342662394,
+          "observed_km": 0.717391304347826,
+          "obs_ci": [
+            0.5048391438955445,
+            0.9017753623188405
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.06688260821090833
+    },
+    "est|clinical+fm": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 9,
+          "mean_predicted": 0.7693669669659862,
+          "observed_km": 0.8188932980599646,
+          "obs_ci": [
+            0.6569568452380953,
+            0.9583333333333334
+          ]
+        },
+        {
+          "n": 23,
+          "events": 13,
+          "mean_predicted": 0.781208318960125,
+          "observed_km": 0.7365728900255754,
+          "obs_ci": [
+            0.5530309364548495,
+            0.9130434782608696
+          ]
+        },
+        {
+          "n": 23,
+          "events": 7,
+          "mean_predicted": 0.7901195123291447,
+          "observed_km": 0.7636363636363637,
+          "obs_ci": [
+            0.5727272727272729,
+            0.9130434782608696
+          ]
+        },
+        {
+          "n": 23,
+          "events": 8,
+          "mean_predicted": 0.798350192093641,
+          "observed_km": 0.8130434782608695,
+          "obs_ci": [
+            0.6376811594202898,
+            0.9545454545454546
+          ]
+        },
+        {
+          "n": 23,
+          "events": 4,
+          "mean_predicted": 0.8078083470372183,
+          "observed_km": 0.8181818181818181,
+          "obs_ci": [
+            0.6521739130434782,
+            0.9555830039525691
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.02931805732634603
+    },
+    "gbsa|volume": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 8,
+          "mean_predicted": 0.6054963640601433,
+          "observed_km": 0.7760869565217391,
+          "obs_ci": [
+            0.5869318181818182,
+            0.9535173160173159
+          ]
+        },
+        {
+          "n": 23,
+          "events": 5,
+          "mean_predicted": 0.7970789594269614,
+          "observed_km": 0.9047619047619047,
+          "obs_ci": [
+            0.7619047619047619,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 6,
+          "mean_predicted": 0.8130299090275273,
+          "observed_km": 0.8590909090909091,
+          "obs_ci": [
+            0.6956521739130435,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 11,
+          "mean_predicted": 0.8277403962066718,
+          "observed_km": 0.7287784679089028,
+          "obs_ci": [
+            0.5217391304347826,
+            0.8695652173913043
+          ]
+        },
+        {
+          "n": 23,
+          "events": 11,
+          "mean_predicted": 0.8743955798229895,
+          "observed_km": 0.6818181818181818,
+          "obs_ci": [
+            0.47826086956521746,
+            0.8571428571428571
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.12358352989826762
+    },
+    "gbsa|fm": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 8,
+          "mean_predicted": 0.618026871379629,
+          "observed_km": 0.7795055821371611,
+          "obs_ci": [
+            0.602548217203548,
+            0.9365530303030295
+          ]
+        },
+        {
+          "n": 23,
+          "events": 12,
+          "mean_predicted": 0.7477516817284304,
+          "observed_km": 0.6247139588100687,
+          "obs_ci": [
+            0.4057971014492754,
+            0.8240217391304346
+          ]
+        },
+        {
+          "n": 23,
+          "events": 9,
+          "mean_predicted": 0.8175391660893068,
+          "observed_km": 0.7700534759358288,
+          "obs_ci": [
+            0.591304347826087,
+            0.9130434782608696
+          ]
+        },
+        {
+          "n": 23,
+          "events": 7,
+          "mean_predicted": 0.8568164918267899,
+          "observed_km": 0.8630271330500164,
+          "obs_ci": [
+            0.6956521739130436,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 5,
+          "mean_predicted": 0.9016146211393928,
+          "observed_km": 0.9090909090909091,
+          "obs_ci": [
+            0.7727272727272727,
+            1.0
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.06993385284355316
+    },
+    "gbsa|clinical+volume": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 13,
+          "mean_predicted": 0.555239734425797,
+          "observed_km": 0.6534090909090909,
+          "obs_ci": [
+            0.4545454545454545,
+            0.8333333333333334
+          ]
+        },
+        {
+          "n": 23,
+          "events": 7,
+          "mean_predicted": 0.7738954578501819,
+          "observed_km": 0.8080808080808081,
+          "obs_ci": [
+            0.6229311497326203,
+            0.9545454545454546
+          ]
+        },
+        {
+          "n": 23,
+          "events": 7,
+          "mean_predicted": 0.8263975685684081,
+          "observed_km": 0.7826086956521738,
+          "obs_ci": [
+            0.608695652173913,
+            0.9565217391304348
+          ]
+        },
+        {
+          "n": 23,
+          "events": 8,
+          "mean_predicted": 0.8629110635127554,
+          "observed_km": 0.8590909090909091,
+          "obs_ci": [
+            0.7076704545454545,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 6,
+          "mean_predicted": 0.8991297523675227,
+          "observed_km": 0.865424430641822,
+          "obs_ci": [
+            0.7190217391304349,
+            1.0
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.04321170378767608
+    },
+    "gbsa|clinical+fm": {
+      "bins": [
+        {
+          "n": 24,
+          "events": 13,
+          "mean_predicted": 0.6087349258300745,
+          "observed_km": 0.6534090909090909,
+          "obs_ci": [
+            0.4572916666666666,
+            0.8333333333333334
+          ]
+        },
+        {
+          "n": 23,
+          "events": 6,
+          "mean_predicted": 0.7518341799503708,
+          "observed_km": 0.8067226890756302,
+          "obs_ci": [
+            0.6154761904761904,
+            0.9545454545454546
+          ]
+        },
+        {
+          "n": 23,
+          "events": 10,
+          "mean_predicted": 0.823277837935986,
+          "observed_km": 0.7304347826086957,
+          "obs_ci": [
+            0.5492028985507247,
+            0.9077075098814229
+          ]
+        },
+        {
+          "n": 23,
+          "events": 6,
+          "mean_predicted": 0.868372058081109,
+          "observed_km": 0.8630271330500164,
+          "obs_ci": [
+            0.7148499125050478,
+            1.0
+          ]
+        },
+        {
+          "n": 23,
+          "events": 6,
+          "mean_predicted": 0.9085084348348605,
+          "observed_km": 0.9090909090909091,
+          "obs_ci": [
+            0.7774209486166008,
+            1.0
+          ]
+        }
+      ],
+      "mean_abs_calibration_error": 0.039709794206114486
+    }
+  },
+  "horizons_months": [
+    24,
+    36
+  ]
+}
